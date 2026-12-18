@@ -1,0 +1,321 @@
+# Model index of this branch: task -> model -> chip -> package directories, with per-file SHA256.
+# Used by tools/zoo.py (list / verify / smoke / bench / chain).
+schema_version: 1
+repo: sesamex-nx3-nx5-yolov5
+platform_group: nx3-nx5
+branch: bstnnx-8.3.1
+bstnnx:
+  version: 8.3.1
+  comp_version: 8.3.1-de1720ad
+runtime:
+  a1000:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.1.5
+    pybsnn: 0.2.0+0.13.0
+    os: 2.1.0_20261117-001338_371859
+  c1200:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.2.3
+    pybsnn: 0.2.0+0.13.0
+    os: V2.1.1_20261210-224245_391612
+license:
+  code: MIT
+  third_party:
+  - component: Model code and weights
+    source: ultralytics/yolov5
+    url: https://github.com/ultralytics/yolov5
+    license: GPL-3.0
+  - component: Training data
+    source: COCO 2017
+    url: https://cocodataset.org/
+    license: CC BY 4.0
+conversion_inputs:
+  included:
+  - path: conversion/assets/yolov5l/yolov5l.onnx
+    size: 186203027
+    sha256: 779edf8bb60b3611d5596e342b46b9a7cad86341aa61d42c9a1f7a8428850e19
+  - path: conversion/assets/yolov5m/yolov5m_bst.onnx
+    size: 84730282
+    sha256: 90c533de5d503ba361b3052cd2925542606e27ba4639145db0d2c75574a3ee93
+  - path: conversion/assets/yolov5n/yolov5n.onnx
+    size: 7508242
+    sha256: d67d9a341c2eb8b9512e84a492f74bca96cde6ad19fd9bdbfc2e29b49194127c
+  - path: conversion/assets/yolov5s/yolov5s.onnx
+    size: 28942255
+    sha256: c9e88582b0ab9244e0ff71ca94bfe8e82384e722e97d4f2ad2716a22a23d1e19
+  not_included: []
+tasks:
+  detect:
+  - yolov5n
+  - yolov5s
+  - yolov5m
+  - yolov5l
+models:
+  yolov5n:
+    task: detect
+    chips:
+      a1000:
+        parts:
+        - package: yolov5n-a1000
+          stage: null
+          path: model/a1000/yolov5n-a1000
+          config: conversion/configs/a1000/yolov5n-a1000/detect.yaml
+          benchmark: benchmarks/a1000/yolov5n-a1000/detect.md
+          model_uid: 2507356072
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 640
+            - 640
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 640
+            - 640
+            - 3
+            - 1
+          n_outputs: 3
+          size: 2164381
+          files:
+            weights.bin: 0b2ed50a96dc38916ffc6941b97727bd8e5713aeb296bcd3b2b0615b97e9a22c
+            yolov5n.ModelGraph.bin: 9c0fe565ee9837f7b837e0e08062dd78a083e0482a4aa00e74f8335422ab2e4e
+            yolov5n.ModelGraph.bin.txt: 67b410c093f20101d38493cb99ee588393e48481de60d711eac4ca43cf351c55
+            yolov5n.meta: 0da3bcc5b9d82acd6a41574c2204294fd2ed7dd8142f1a170e74e779cc50cbee
+            yolov5n.sdag.bin: 55a7b118caaa1d9a7d5407101b2e6eadc786c8cd16a25b5e5c21b29f3297d22b
+          board_status: supported
+      c1200:
+        parts:
+        - package: yolov5n-c1200
+          stage: null
+          path: model/c1200/yolov5n-c1200
+          config: conversion/configs/c1200/yolov5n-c1200/detect.yaml
+          benchmark: benchmarks/c1200/yolov5n-c1200/detect.md
+          model_uid: 1154914689
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 640
+            - 640
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 640
+            - 640
+            - 3
+            - 1
+          n_outputs: 3
+          size: 2024601
+          files:
+            weights.bin: 646c30435b2923df8d6412f02c6ba38ce5211c1f276d6cc8125d18f474b61855
+            yolov5n.ModelGraph.bin: 9c0fe565ee9837f7b837e0e08062dd78a083e0482a4aa00e74f8335422ab2e4e
+            yolov5n.ModelGraph.bin.txt: 67b410c093f20101d38493cb99ee588393e48481de60d711eac4ca43cf351c55
+            yolov5n.meta: de7326b4e8361fb336ce37bd6d135e9c12cf49ab6ebb97cf6853538d8311eef2
+            yolov5n.sdag.bin: fe09c01b967a5be7ff07c619b0d5eff48198e89579896f1eb78f55478b6edff1
+          board_status: supported
+  yolov5s:
+    task: detect
+    chips:
+      a1000:
+        parts:
+        - package: yolov5s-a1000
+          stage: null
+          path: model/a1000/yolov5s-a1000
+          config: conversion/configs/a1000/yolov5s-a1000/detect.yaml
+          benchmark: benchmarks/a1000/yolov5s-a1000/detect.md
+          model_uid: 3361559000
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 640
+            - 640
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 640
+            - 640
+            - 3
+            - 1
+          n_outputs: 3
+          size: 7559634
+          files:
+            weights.bin: dfe6db14826e2e2025a871598fa76915a5873a261548d8404a27ec3d9cc7c1b4
+            yolov5s.ModelGraph.bin: 9c0fe565ee9837f7b837e0e08062dd78a083e0482a4aa00e74f8335422ab2e4e
+            yolov5s.ModelGraph.bin.txt: 67b410c093f20101d38493cb99ee588393e48481de60d711eac4ca43cf351c55
+            yolov5s.meta: 5e7a2d60db32f9c6cf99e0457aa864d4ec05da1c83cbbc7ce9b56b3a9eef91e8
+            yolov5s.sdag.bin: 5d7ead4d9da99676ce022818e1a64d97e5d7261d924badc5ea77248f013dcf71
+          board_status: supported
+      c1200:
+        parts:
+        - package: yolov5s-c1200
+          stage: null
+          path: model/c1200/yolov5s-c1200
+          config: conversion/configs/c1200/yolov5s-c1200/detect.yaml
+          benchmark: benchmarks/c1200/yolov5s-c1200/detect.md
+          model_uid: 2499555217
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 640
+            - 640
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 640
+            - 640
+            - 3
+            - 1
+          n_outputs: 3
+          size: 7419854
+          files:
+            weights.bin: c9d6cbe1390e855eff78aae68e808e8850b5252e011ec1e8ba16d48f22d913c0
+            yolov5s.ModelGraph.bin: 9c0fe565ee9837f7b837e0e08062dd78a083e0482a4aa00e74f8335422ab2e4e
+            yolov5s.ModelGraph.bin.txt: 67b410c093f20101d38493cb99ee588393e48481de60d711eac4ca43cf351c55
+            yolov5s.meta: f9bb5c6a8283dfdc58cff93cad36ea002d9efe20a8f97e9d1ab1b0635688c066
+            yolov5s.sdag.bin: 4ab9d50aa5d1ded062321cdfd9cab0a88605b86bf9e8ff2174e4201e2d6d57d0
+          board_status: supported
+  yolov5m:
+    task: detect
+    chips:
+      a1000:
+        parts:
+        - package: yolov5m-a1000
+          stage: null
+          path: model/a1000/yolov5m-a1000
+          config: conversion/configs/a1000/yolov5m-a1000/detect.yaml
+          benchmark: benchmarks/a1000/yolov5m-a1000/detect.md
+          model_uid: 2383580145
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 640
+            - 640
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 640
+            - 640
+            - 3
+            - 1
+          n_outputs: 3
+          size: 21349756
+          files:
+            weights.bin: 51bb6999574cc5596b478ecdd289f852f6ca42302a3af4e4a13beb68d3cca310
+            yolov5m.ModelGraph.bin: 482dcff259a53f99946de2242ea5a1c8b1a0f51d18b249dfbe6ed7378cd3034f
+            yolov5m.ModelGraph.bin.txt: b8dc809ca963b4a3227d9d50ffde828f12dca95290ffdb62fea32fee7ecf2959
+            yolov5m.meta: 7602c805b658fee23d015c9a018684f15b2ab71f6dcfd6f1af8f86bdae99f27e
+            yolov5m.sdag.bin: 568d9bbe20aa1cf0a5ec8fc720c572afefe5cb6d1217a7229a4b725aa3c12ebf
+          board_status: supported
+      c1200:
+        parts:
+        - package: yolov5m-c1200
+          stage: null
+          path: model/c1200/yolov5m-c1200
+          config: conversion/configs/c1200/yolov5m-c1200/detect.yaml
+          benchmark: benchmarks/c1200/yolov5m-c1200/detect.md
+          model_uid: 770093329
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 640
+            - 640
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 640
+            - 640
+            - 3
+            - 1
+          n_outputs: 3
+          size: 21337407
+          files:
+            weights.bin: 469d99f5e3d5f927423d6de19d7d2bd0ea7e080db1877fa9fd8b741cad7e9a11
+            yolov5m.ModelGraph.bin: 482dcff259a53f99946de2242ea5a1c8b1a0f51d18b249dfbe6ed7378cd3034f
+            yolov5m.ModelGraph.bin.txt: b8dc809ca963b4a3227d9d50ffde828f12dca95290ffdb62fea32fee7ecf2959
+            yolov5m.meta: d81a2b6d94459e70f7285036dfe9bc2bd7dbbcdcb9dfdae685d078063c61d7f1
+            yolov5m.sdag.bin: 1a803864a56d9e375fc5b1c515f285eb5875df07db382f9f98ecd27b9f12d1b5
+          board_status: supported
+  yolov5l:
+    task: detect
+    chips:
+      a1000:
+        parts:
+        - package: yolov5l-a1000
+          stage: null
+          path: model/a1000/yolov5l-a1000
+          config: conversion/configs/a1000/yolov5l-a1000/detect.yaml
+          benchmark: benchmarks/a1000/yolov5l-a1000/detect.md
+          model_uid: 1898218829
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 640
+            - 640
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 640
+            - 640
+            - 3
+            - 1
+          n_outputs: 3
+          size: 47096062
+          files:
+            weights.bin: 7545b7285477fd31acb7aa71d547a20ebd86ebe2e4f9e694e17dcc45cf461b90
+            yolov5l.ModelGraph.bin: edbfb68d1bd97b89d31579897481c7a74156fbc20f31fe2c1615c433199529f3
+            yolov5l.ModelGraph.bin.txt: ea04659e451f82fd726411e0fe06fb74aaeebcdd8fc9005b146657ba135e72ae
+            yolov5l.meta: 7fcbd4b90cf9cf32a8a5db93c821fa6b8d259efe4056f757cdb047fc26117eb9
+            yolov5l.sdag.bin: be92c5e569bcd13c835051f02fd1d2d3fd0210c48dd18a3d4748799707e6a7d9
+          board_status: supported
+      c1200:
+        parts:
+        - package: yolov5l-c1200
+          stage: null
+          path: model/c1200/yolov5l-c1200
+          config: conversion/configs/c1200/yolov5l-c1200/detect.yaml
+          benchmark: benchmarks/c1200/yolov5l-c1200/detect.md
+          model_uid: 1252758773
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 640
+            - 640
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 640
+            - 640
+            - 3
+            - 1
+          n_outputs: 3
+          size: 46956283
+          files:
+            weights.bin: 3dec4107b4163a7c68938850a8c3005e3e0fa6ddc09c4e7fe134d345af1c0374
+            yolov5l.ModelGraph.bin: edbfb68d1bd97b89d31579897481c7a74156fbc20f31fe2c1615c433199529f3
+            yolov5l.ModelGraph.bin.txt: ea04659e451f82fd726411e0fe06fb74aaeebcdd8fc9005b146657ba135e72ae
+            yolov5l.meta: 4d09d4ceef28b9856a7f93e87f0efc9935d5d475f1d627665a484687ae2532fa
+            yolov5l.sdag.bin: 94bc1ae02cff8cc1ab77a6e1dbf5de5cf76fc15c31a4a3247b5a97df7b49755c
+          board_status: supported

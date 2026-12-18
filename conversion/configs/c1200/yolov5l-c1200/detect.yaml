@@ -1,0 +1,53 @@
+# BSTNNX 8.3.1 compile config for model/c1200/yolov5l-c1200/
+# Run from conversion/:  bstnnx_run --config configs/c1200/yolov5l-c1200/detect.yaml
+# BSTNNX 8.3.1 image-folder calibration config for yolov5l (official ultralytics v7.0, SiLU) -> C1200.
+# Calibration: 200 COCO train2017 images, letterbox 640 (pad 114) saved as PNG, so the reader's resize is a no-op;
+# percentile 0.9999 + size_limit 200, accuracy_level 2. Run from this directory.
+DSP_int16_priority: true
+EDP_int16_priority: true
+GEMM_int16_priority: true
+accuracy_level: 2
+auto_dal.dal_model: true
+auto_dal.tuning_mode: all
+calibration_method: percentile_0.9999
+convert_concat_to_edp: all
+device_engine: C1200
+enable_dsp_custom: false
+enable_static_dag: true
+inputs:
+- data_reader_method: image_folder_data_reader
+  input_data_set_path: ./calibration_images/yolov5l
+  name: images
+  image_process_config:
+    source_image_format: BGR
+    target_image_format: RGB
+    mean: [0.0, 0.0, 0.0]
+    scale: [0.00390625, 0.00390625, 0.00390625]
+license_free: true
+merge_output_convs: false
+model_name: yolov5l
+model_path: ./assets/yolov5l/yolov5l.onnx
+net_batch_size: 1
+no_convert_matmul_gemm_to_conv: all
+optimization_passes_config:
+  remove:
+  - fuse_lonely_arith_with_conv
+  - fuse_conv_add
+priority_range: 100-700, 1500
+quantization_method: weight_perchannel
+result_dir: ./output/yolov5l-c1200
+resume_from_breakpoint: false
+save_output_level: 1
+size_limit: 200
+skip_load_check: true
+user_auto_test: false
+stage:
+- {priority: 100, stage_name: pre_processing_stage}
+- {priority: 200, stage_name: graph_optimization_stage}
+- {priority: 250, stage_name: model_solidation_stage}
+- {priority: 300, stage_name: quantization_stage}
+- {priority: 400, stage_name: graph_partition_stage}
+- {priority: 500, stage_name: section_binding_stage}
+- {priority: 600, stage_name: code_generation_stage}
+- {priority: 700, stage_name: code_compilation_stage}
+- {priority: 1500, stage_name: userland_stage}
