@@ -2,9 +2,9 @@
 
 # YOLOv5
 
-适用平台为 NX-3（Kalos 开发板，A1000 芯片）和 NX-5（Aura 开发板，C1200 芯片）。
+适用平台为 **NX-3000-D008-M** 和 **NX-5000-D016-M**。
 
-Ultralytics YOLOv5 目标检测模型系列（`yolov5n`、`yolov5s`、`yolov5m` BST ReLU 版、`yolov5l`，640x640 RGB 输入）。模型由 BSTNNX 8.3.1 为黑芝麻 NX-3（A1000）与 NX-5（C1200）编译；本仓库提供编译后的模型包、Python 与 C++ 示例、转换配置和测试报告。
+Ultralytics YOLOv5 目标检测模型系列（`yolov5n`、`yolov5s`、`yolov5m` BST ReLU 版、`yolov5l`，640x640 RGB 输入）。模型由 BSTNNX 8.3.1 为这两个平台编译。本仓库提供编译后的模型包、Python 与 C++ 示例、转换配置和测试报告。
 
 ## 概述
 
@@ -24,7 +24,7 @@ Ultralytics YOLOv5 目标检测模型系列（`yolov5n`、`yolov5s`、`yolov5m` 
 
 ## 支持的模型
 
-| 模型 | 任务 | 输入 | 段数 | NX-3（A1000）折算 FPS | NX-5（C1200）折算 FPS |
+| 模型 | 任务 | 输入 | 段数 | NX-3000-D008-M (FPS) | NX-5000-D016-M (FPS) |
 |-|-|-|-:|-:|-:|
 | `yolov5n` | 目标检测 | 1x3x640x640 | 1 | [45.10](benchmarks/a1000/yolov5n-a1000/detect.md) | [101.58](benchmarks/c1200/yolov5n-c1200/detect.md) |
 | `yolov5s` | 目标检测 | 1x3x640x640 | 1 | [36.84](benchmarks/a1000/yolov5s-a1000/detect.md) | [72.25](benchmarks/c1200/yolov5s-c1200/detect.md) |
@@ -35,7 +35,7 @@ Ultralytics YOLOv5 目标检测模型系列（`yolov5n`、`yolov5s`、`yolov5m` 
 
 ## 精度
 
-| 模型 | 评测集 | 指标 | FP32（ONNX Runtime） | NX-3（A1000）INT8 | NX-5（C1200）INT8 |
+| 模型 | 评测集 | 指标 | FP32（ONNX Runtime） | NX-3000-D008-M (INT8) | NX-5000-D016-M (INT8) |
 |-|-|-|-:|-:|-:|
 | `yolov5n` | COCO val2017 (5000 images) | box mAP50-95 / mAP50 (%) | 27.65 / 45.41 | - | 20.54 / 35.45 |
 | `yolov5s` | COCO val2017 (5000 images) | box mAP50-95 / mAP50 (%) | 37.09 / 56.48 | - | 29.71 / 47.47 |
@@ -46,16 +46,16 @@ Ultralytics YOLOv5 目标检测模型系列（`yolov5n`、`yolov5s`、`yolov5m` 
 
 ## 模型包
 
-| 芯片 | 模型 | 包目录（按执行顺序） | 大小 | 编译配置 | 测试报告 |
+| 平台 | 模型 | 包目录（按执行顺序） | 大小 | 编译配置 | 测试报告 |
 |-|-|-|-:|-|-|
-| A1000 | `yolov5n` | `yolov5n-a1000` | 2.1 MiB | [1](conversion/configs/a1000/yolov5n-a1000/detect.yaml) | [1](benchmarks/a1000/yolov5n-a1000/detect.md) |
-| C1200 | `yolov5n` | `yolov5n-c1200` | 1.9 MiB | [1](conversion/configs/c1200/yolov5n-c1200/detect.yaml) | [1](benchmarks/c1200/yolov5n-c1200/detect.md) |
-| A1000 | `yolov5s` | `yolov5s-a1000` | 7.2 MiB | [1](conversion/configs/a1000/yolov5s-a1000/detect.yaml) | [1](benchmarks/a1000/yolov5s-a1000/detect.md) |
-| C1200 | `yolov5s` | `yolov5s-c1200` | 7.1 MiB | [1](conversion/configs/c1200/yolov5s-c1200/detect.yaml) | [1](benchmarks/c1200/yolov5s-c1200/detect.md) |
-| A1000 | `yolov5m` | `yolov5m-a1000` | 20.4 MiB | [1](conversion/configs/a1000/yolov5m-a1000/detect.yaml) | [1](benchmarks/a1000/yolov5m-a1000/detect.md) |
-| C1200 | `yolov5m` | `yolov5m-c1200` | 20.3 MiB | [1](conversion/configs/c1200/yolov5m-c1200/detect.yaml) | [1](benchmarks/c1200/yolov5m-c1200/detect.md) |
-| A1000 | `yolov5l` | `yolov5l-a1000` | 44.9 MiB | [1](conversion/configs/a1000/yolov5l-a1000/detect.yaml) | [1](benchmarks/a1000/yolov5l-a1000/detect.md) |
-| C1200 | `yolov5l` | `yolov5l-c1200` | 44.8 MiB | [1](conversion/configs/c1200/yolov5l-c1200/detect.yaml) | [1](benchmarks/c1200/yolov5l-c1200/detect.md) |
+| NX-3000-D008-M | `yolov5n` | `yolov5n-a1000` | 2.1 MiB | [1](conversion/configs/a1000/yolov5n-a1000/detect.yaml) | [1](benchmarks/a1000/yolov5n-a1000/detect.md) |
+| NX-5000-D016-M | `yolov5n` | `yolov5n-c1200` | 1.9 MiB | [1](conversion/configs/c1200/yolov5n-c1200/detect.yaml) | [1](benchmarks/c1200/yolov5n-c1200/detect.md) |
+| NX-3000-D008-M | `yolov5s` | `yolov5s-a1000` | 7.2 MiB | [1](conversion/configs/a1000/yolov5s-a1000/detect.yaml) | [1](benchmarks/a1000/yolov5s-a1000/detect.md) |
+| NX-5000-D016-M | `yolov5s` | `yolov5s-c1200` | 7.1 MiB | [1](conversion/configs/c1200/yolov5s-c1200/detect.yaml) | [1](benchmarks/c1200/yolov5s-c1200/detect.md) |
+| NX-3000-D008-M | `yolov5m` | `yolov5m-a1000` | 20.4 MiB | [1](conversion/configs/a1000/yolov5m-a1000/detect.yaml) | [1](benchmarks/a1000/yolov5m-a1000/detect.md) |
+| NX-5000-D016-M | `yolov5m` | `yolov5m-c1200` | 20.3 MiB | [1](conversion/configs/c1200/yolov5m-c1200/detect.yaml) | [1](benchmarks/c1200/yolov5m-c1200/detect.md) |
+| NX-3000-D008-M | `yolov5l` | `yolov5l-a1000` | 44.9 MiB | [1](conversion/configs/a1000/yolov5l-a1000/detect.yaml) | [1](benchmarks/a1000/yolov5l-a1000/detect.md) |
+| NX-5000-D016-M | `yolov5l` | `yolov5l-c1200` | 44.8 MiB | [1](conversion/configs/c1200/yolov5l-c1200/detect.yaml) | [1](benchmarks/c1200/yolov5l-c1200/detect.md) |
 
 模型包在本仓库 `model/<芯片>/<包目录>/` 下，克隆后可直接在板端使用。执行 `sh tools/verify.sh --chip <芯片> <模型>` 按 `manifest.yaml` 校验每个文件的 SHA256。
 
@@ -87,7 +87,7 @@ sh tools/install_pybsnn.sh "$PYBSNN_WHEEL"
 ```
 
 ```bash
-# 板端，在仓库根目录执行（在 A1000 平台上使用 --chip a1000）
+# 板端，在仓库根目录执行（在 NX-3000-D008-M 平台上使用 --chip a1000）
 python3 tools/zoo.py list
 sh tools/verify.sh --chip c1200 yolov5s
 sh tools/run.sh yolov5s --chip c1200
