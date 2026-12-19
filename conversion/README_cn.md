@@ -19,13 +19,13 @@ bstnnx_run --config configs/c1200/yolov5l-c1200/detect.yaml
 
 ## 编译配置
 
-| 芯片 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
+| 平台 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
 |-|-|-|-|-|-|
-| A1000 | `yolov5n-a1000` | [configs/a1000/yolov5n-a1000/detect.yaml](configs/a1000/yolov5n-a1000/detect.yaml) | `./assets/yolov5n/yolov5n.onnx` | 是 | `./calibration_images/yolov5n` |
-| C1200 | `yolov5n-c1200` | [configs/c1200/yolov5n-c1200/detect.yaml](configs/c1200/yolov5n-c1200/detect.yaml) | `./assets/yolov5n/yolov5n.onnx` | 是 | `./calibration_images/yolov5n` |
-| A1000 | `yolov5s-a1000` | [configs/a1000/yolov5s-a1000/detect.yaml](configs/a1000/yolov5s-a1000/detect.yaml) | `./assets/yolov5s/yolov5s.onnx` | 是 | `./calibration_images/yolov5s` |
-| C1200 | `yolov5s-c1200` | [configs/c1200/yolov5s-c1200/detect.yaml](configs/c1200/yolov5s-c1200/detect.yaml) | `./assets/yolov5s/yolov5s.onnx` | 是 | `./calibration_images/yolov5s` |
-| A1000 | `yolov5m-a1000` | [configs/a1000/yolov5m-a1000/detect.yaml](configs/a1000/yolov5m-a1000/detect.yaml) | `./assets/yolov5m/yolov5m_bst.onnx` | 是 | `./calibration_images/yolov5m` |
-| C1200 | `yolov5m-c1200` | [configs/c1200/yolov5m-c1200/detect.yaml](configs/c1200/yolov5m-c1200/detect.yaml) | `./assets/yolov5m/yolov5m_bst.onnx` | 是 | `./calibration_images/yolov5m` |
-| A1000 | `yolov5l-a1000` | [configs/a1000/yolov5l-a1000/detect.yaml](configs/a1000/yolov5l-a1000/detect.yaml) | `./assets/yolov5l/yolov5l.onnx` | 是 | `./calibration_images/yolov5l` |
-| C1200 | `yolov5l-c1200` | [configs/c1200/yolov5l-c1200/detect.yaml](configs/c1200/yolov5l-c1200/detect.yaml) | `./assets/yolov5l/yolov5l.onnx` | 是 | `./calibration_images/yolov5l` |
+| NX-3000-D08-M | `yolov5n-a1000` | [configs/a1000/yolov5n-a1000/detect.yaml](configs/a1000/yolov5n-a1000/detect.yaml) | `./assets/yolov5n/yolov5n.onnx` | 是 | `./calibration_images/yolov5n` |
+| NX-5000-D16-M | `yolov5n-c1200` | [configs/c1200/yolov5n-c1200/detect.yaml](configs/c1200/yolov5n-c1200/detect.yaml) | `./assets/yolov5n/yolov5n.onnx` | 是 | `./calibration_images/yolov5n` |
+| NX-3000-D08-M | `yolov5s-a1000` | [configs/a1000/yolov5s-a1000/detect.yaml](configs/a1000/yolov5s-a1000/detect.yaml) | `./assets/yolov5s/yolov5s.onnx` | 是 | `./calibration_images/yolov5s` |
+| NX-5000-D16-M | `yolov5s-c1200` | [configs/c1200/yolov5s-c1200/detect.yaml](configs/c1200/yolov5s-c1200/detect.yaml) | `./assets/yolov5s/yolov5s.onnx` | 是 | `./calibration_images/yolov5s` |
+| NX-3000-D08-M | `yolov5m-a1000` | [configs/a1000/yolov5m-a1000/detect.yaml](configs/a1000/yolov5m-a1000/detect.yaml) | `./assets/yolov5m/yolov5m_bst.onnx` | 是 | `./calibration_images/yolov5m` |
+| NX-5000-D16-M | `yolov5m-c1200` | [configs/c1200/yolov5m-c1200/detect.yaml](configs/c1200/yolov5m-c1200/detect.yaml) | `./assets/yolov5m/yolov5m_bst.onnx` | 是 | `./calibration_images/yolov5m` |
+| NX-3000-D08-M | `yolov5l-a1000` | [configs/a1000/yolov5l-a1000/detect.yaml](configs/a1000/yolov5l-a1000/detect.yaml) | `./assets/yolov5l/yolov5l.onnx` | 是 | `./calibration_images/yolov5l` |
+| NX-5000-D16-M | `yolov5l-c1200` | [configs/c1200/yolov5l-c1200/detect.yaml](configs/c1200/yolov5l-c1200/detect.yaml) | `./assets/yolov5l/yolov5l.onnx` | 是 | `./calibration_images/yolov5l` |

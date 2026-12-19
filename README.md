@@ -2,9 +2,9 @@ English | [简体中文](./README_cn.md)
 
 # YOLOv5
 
-Target platforms are NX-3 (Kalos board, A1000 chip) and NX-5 (Aura board, C1200 chip).
+Supported platforms: **NX-3000-D08-M** and **NX-5000-D16-M**.
 
-Ultralytics YOLOv5 object detection family (`yolov5n`, `yolov5s`, `yolov5m` BST ReLU, `yolov5l`; 640x640 RGB). Models are compiled with BSTNNX 8.3.1 for Black Sesame NX-3 (A1000) and NX-5 (C1200); this repository provides the compiled packages, Python and C++ samples, conversion configs and test reports.
+Ultralytics YOLOv5 object detection family (`yolov5n`, `yolov5s`, `yolov5m` BST ReLU, `yolov5l`; 640x640 RGB). Models are compiled with BSTNNX 8.3.1 for both platforms. This repository provides the compiled packages, Python and C++ samples, conversion configs and test reports.
 
 ## Overview
 
@@ -24,7 +24,7 @@ Training code is not part of this repository.
 
 ## Supported models
 
-| Model | Task | Input | Parts | NX-3 (A1000) equivalent FPS | NX-5 (C1200) equivalent FPS |
+| Model | Task | Input | Parts | NX-3000-D08-M (FPS) | NX-5000-D16-M (FPS) |
 |-|-|-|-:|-:|-:|
 | `yolov5n` | Object detection | 1x3x640x640 | 1 | [45.10](benchmarks/a1000/yolov5n-a1000/detect.md) | [101.58](benchmarks/c1200/yolov5n-c1200/detect.md) |
 | `yolov5s` | Object detection | 1x3x640x640 | 1 | [36.84](benchmarks/a1000/yolov5s-a1000/detect.md) | [72.25](benchmarks/c1200/yolov5s-c1200/detect.md) |
@@ -35,7 +35,7 @@ Each package runs with random inputs and batch size 1. After one warm-up, a mono
 
 ## Accuracy
 
-| Model | Dataset | Metric | FP32 (ONNX Runtime) | NX-3 (A1000) INT8 | NX-5 (C1200) INT8 |
+| Model | Dataset | Metric | FP32 (ONNX Runtime) | NX-3000-D08-M (INT8) | NX-5000-D16-M (INT8) |
 |-|-|-|-:|-:|-:|
 | `yolov5n` | COCO val2017 (5000 images) | box mAP50-95 / mAP50 (%) | 27.65 / 45.41 | - | 20.54 / 35.45 |
 | `yolov5s` | COCO val2017 (5000 images) | box mAP50-95 / mAP50 (%) | 37.09 / 56.48 | - | 29.71 / 47.47 |
@@ -46,16 +46,16 @@ For the evaluation method, see [evaluator/README.md](./evaluator/README.md).
 
 ## Model packages
 
-| Chip | Model | Package directories (execution order) | Size | Config | Report |
+| Platform | Model | Package directories (execution order) | Size | Config | Report |
 |-|-|-|-:|-|-|
-| A1000 | `yolov5n` | `yolov5n-a1000` | 2.1 MiB | [1](conversion/configs/a1000/yolov5n-a1000/detect.yaml) | [1](benchmarks/a1000/yolov5n-a1000/detect.md) |
-| C1200 | `yolov5n` | `yolov5n-c1200` | 1.9 MiB | [1](conversion/configs/c1200/yolov5n-c1200/detect.yaml) | [1](benchmarks/c1200/yolov5n-c1200/detect.md) |
-| A1000 | `yolov5s` | `yolov5s-a1000` | 7.2 MiB | [1](conversion/configs/a1000/yolov5s-a1000/detect.yaml) | [1](benchmarks/a1000/yolov5s-a1000/detect.md) |
-| C1200 | `yolov5s` | `yolov5s-c1200` | 7.1 MiB | [1](conversion/configs/c1200/yolov5s-c1200/detect.yaml) | [1](benchmarks/c1200/yolov5s-c1200/detect.md) |
-| A1000 | `yolov5m` | `yolov5m-a1000` | 20.4 MiB | [1](conversion/configs/a1000/yolov5m-a1000/detect.yaml) | [1](benchmarks/a1000/yolov5m-a1000/detect.md) |
-| C1200 | `yolov5m` | `yolov5m-c1200` | 20.3 MiB | [1](conversion/configs/c1200/yolov5m-c1200/detect.yaml) | [1](benchmarks/c1200/yolov5m-c1200/detect.md) |
-| A1000 | `yolov5l` | `yolov5l-a1000` | 44.9 MiB | [1](conversion/configs/a1000/yolov5l-a1000/detect.yaml) | [1](benchmarks/a1000/yolov5l-a1000/detect.md) |
-| C1200 | `yolov5l` | `yolov5l-c1200` | 44.8 MiB | [1](conversion/configs/c1200/yolov5l-c1200/detect.yaml) | [1](benchmarks/c1200/yolov5l-c1200/detect.md) |
+| NX-3000-D08-M | `yolov5n` | `yolov5n-a1000` | 2.1 MiB | [1](conversion/configs/a1000/yolov5n-a1000/detect.yaml) | [1](benchmarks/a1000/yolov5n-a1000/detect.md) |
+| NX-5000-D16-M | `yolov5n` | `yolov5n-c1200` | 1.9 MiB | [1](conversion/configs/c1200/yolov5n-c1200/detect.yaml) | [1](benchmarks/c1200/yolov5n-c1200/detect.md) |
+| NX-3000-D08-M | `yolov5s` | `yolov5s-a1000` | 7.2 MiB | [1](conversion/configs/a1000/yolov5s-a1000/detect.yaml) | [1](benchmarks/a1000/yolov5s-a1000/detect.md) |
+| NX-5000-D16-M | `yolov5s` | `yolov5s-c1200` | 7.1 MiB | [1](conversion/configs/c1200/yolov5s-c1200/detect.yaml) | [1](benchmarks/c1200/yolov5s-c1200/detect.md) |
+| NX-3000-D08-M | `yolov5m` | `yolov5m-a1000` | 20.4 MiB | [1](conversion/configs/a1000/yolov5m-a1000/detect.yaml) | [1](benchmarks/a1000/yolov5m-a1000/detect.md) |
+| NX-5000-D16-M | `yolov5m` | `yolov5m-c1200` | 20.3 MiB | [1](conversion/configs/c1200/yolov5m-c1200/detect.yaml) | [1](benchmarks/c1200/yolov5m-c1200/detect.md) |
+| NX-3000-D08-M | `yolov5l` | `yolov5l-a1000` | 44.9 MiB | [1](conversion/configs/a1000/yolov5l-a1000/detect.yaml) | [1](benchmarks/a1000/yolov5l-a1000/detect.md) |
+| NX-5000-D16-M | `yolov5l` | `yolov5l-c1200` | 44.8 MiB | [1](conversion/configs/c1200/yolov5l-c1200/detect.yaml) | [1](benchmarks/c1200/yolov5l-c1200/detect.md) |
 
 The model packages are stored in this repository under `model/<chip>/<package>/` and can be used on the board right after cloning. Run `sh tools/verify.sh --chip <chip> <model>` to check every file against the SHA256 in `manifest.yaml`.
 
@@ -87,7 +87,7 @@ sh tools/install_pybsnn.sh "$PYBSNN_WHEEL"
 ```
 
 ```bash
-# On the board, from the repository root (use --chip a1000 on NX-3 where supported)
+# On the board, from the repository root (use --chip a1000 on NX-3000-D08-M where supported)
 python3 tools/zoo.py list
 sh tools/verify.sh --chip c1200 yolov5s
 sh tools/run.sh yolov5s --chip c1200
